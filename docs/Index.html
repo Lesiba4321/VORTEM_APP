@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEM | Analytics Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <img src="C:\Users\Lesiba Makgoba\Downloads\VORTEM LOGO.jpg" alt="VORTEM Logo" class="logo-img" onerror="this.src='https://placehold.co/150x50/0038a8/ffffff?text=VORTEM'">
+            <div class="logo-text">VORT<span>EM</span></div>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" data-page="dashboard">Dashboard</a>
+            <a href="#" data-page="analytics">Analytics</a>
+            <a href="#" data-page="reports">Reports</a>
+            <a href="#" data-page="settings">Settings</a>
+            <a href="#" data-page="logout">Logout</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="main-content">
+        <h1 class="page-title">Company Analytics Portal</h1>
+
+        <!-- Dashboard Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="employee-progress">Employee Progress</button>
+            <button class="tab-btn" data-tab="document-analytics">Document Analytics</button>
+            <button class="tab-btn" data-tab="video-analytics">Video Analytics</button>
+        </div>
+
+        <!-- Company Selector -->
+        <div class="company-selector">
+            <label for="company-select">Select Company:</label>
+            <select id="company-select">
+                <option value="">-- Select a Company --</option>
+                <!-- Options will be populated dynamically -->
+            </select>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-number" id="total-employees">--</div>
+                <div class="stat-label">Total Employees</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-number" id="documents-viewed">--%</div>
+                <div class="stat-label">Documents Viewed</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="stat-number" id="videos-viewed">--%</div>
+                <div class="stat-label">Videos Viewed</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stat-number" id="completion-rate">--%</div>
+                <div class="stat-label">Completion Rate</div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div class="analytics-section">
+            <h2 class="section-title">Performance Analytics</h2>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="time-filter">Time Period:</label>
+                    <select id="time-filter">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last Year</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="department-filter">Department:</label>
+                    <select id="department-filter">
+                        <option value="all">All Departments</option>
+                        <option value="logistics">Logistics</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="administration">Administration</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="loader" id="charts-loader"></div>
+
+            <div class="charts-grid" id="charts-container">
+                <div class="chart-container">
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="engagementChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Progress Table -->
+        <div class="analytics-section">
+            <h2 class="section-title">Employee Progress</h2>
+
+            <div class="loader" id="table-loader"></div>
+
+            <div class="table-container" id="table-container">
+                <table id="employee-table">
+                    <thead>
+                        <tr>
+                            <th>Employee Name</th>
+                            <th>Department</th>
+                            <th>Document Viewed</th>
+                            <th>Video Viewed</th>
+                            <th>Last Activity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
